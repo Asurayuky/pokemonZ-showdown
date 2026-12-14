@@ -40,7 +40,7 @@ var _isStaticEdge = (
 	_hostname.endsWith('.netlify.app') ||
 	_hostname.endsWith('.vercel.app')
 );
-var _defaultBackendHost = 'pokemonz-showdown-9ac4.onrender.com';
+var _defaultBackendHost = 'showdown.loscapullos.com';
 var _isHttps = _isStaticEdge ? true : !!(_loc && _loc.protocol === 'https:');
 var _port = _isStaticEdge ? 443 : (_loc ? (_loc.port ? parseInt(_loc.port, 10) : (_isHttps ? 443 : 80)) : 8080);
 
