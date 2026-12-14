@@ -77,7 +77,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		gameType: 'freeforall',
 		ruleset: ['Team Preview', 'HP Percentage Mod', 'Cancel Mod', 'Max Team Size = 24', 'Max Level = 9999', 'Default Level = 100', 'Terastal Clause'],
 	},
-];
+
 {
   name: "[Gen 9] Custom Multi",
   mod: "custom",
@@ -85,3 +85,4 @@ export const Formats: import('../sim/dex-formats').FormatList = [
   ruleset: ["Standard", "Team Preview"],
   searchShow: true,
 },
+];
