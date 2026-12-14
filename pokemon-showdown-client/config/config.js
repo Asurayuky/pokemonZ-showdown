@@ -49,7 +49,7 @@ Config.routes.action = 'local';
 Config.routes.users = Config.routes.client + '/users';
 
 Config.server = {
-	id: 'pokemonz',
+	id: 'pokemonlosca',
 	protocol: _isHttps ? 'https' : 'http',
 	host: _isStaticEdge ? _defaultBackendHost : _hostname,
 	port: _port,
