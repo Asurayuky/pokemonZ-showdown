@@ -81,7 +81,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 {
   name: "[Gen 9] Custom Multi",
   mod: "custom",
-  gameType: "multi",
+  gameType: "pokemonz",
   ruleset: ["Standard", "Team Preview"],
   searchShow: true,
 },
