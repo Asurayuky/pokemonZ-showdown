@@ -1627,7 +1627,13 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 			if (typeMod) return -typeMod;
 		},
 	},
-
+ragefistreset: {
+	effectType: 'Rule',
+	name: 'Rage Fist Reset',
+	onSwitchOut(pokemon) {
+		pokemon.timesAttacked = 0;
+	},
+},
 	minsourcegen: {
 		effectType: 'ValidatorRule',
 		name: "Min Source Gen",
