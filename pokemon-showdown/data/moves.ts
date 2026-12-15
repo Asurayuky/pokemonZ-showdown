@@ -14576,24 +14576,21 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		target: "normal",
 		type: "Normal",
 		contestType: "Tough",
+		
+ragefist: {
+	num: 889,
+	accuracy: 100,
+	basePower: 50,
+	basePowerCallback(pokemon) {
+		return Math.min(350, 50 + 50 * pokemon.timesAttacked);
 	},
-	ragefist: {
-    num: 889,
-    accuracy: 100,
-    basePower: 50,
-    basePowerCallback(pokemon) {
-        return Math.min(350, 50 + 50 * pokemon.timesAttacked);
-    },
-    onSwitchOut(pokemon) {
-        pokemon.timesAttacked = 0;
-    },
-    category: "Physical",
-    name: "Rage Fist",
-    pp: 10,
-    priority: 0,
-    flags: { contact: 1, protect: 1, mirror: 1, punch: 1 },
-    target: "normal",
-    type: "Ghost",
+	category: "Physical",
+	name: "Rage Fist",
+	pp: 10,
+	priority: 0,
+	flags: { contact: 1, protect: 1, mirror: 1, punch: 1 },
+	target: "normal",
+	type: "Ghost",
 },
 	ragepowder: {
 		num: 476,
