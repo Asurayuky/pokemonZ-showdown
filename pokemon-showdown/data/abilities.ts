@@ -4501,11 +4501,12 @@ export const Abilities: import('../sim/dex-abilities').AbilityDataTable = {
 		rating: -1,
 		num: 100,
 	},
-	stalwart: {
+		stalwart: {
 		onModifyMovePriority: 1,
 		onModifyMove(move) {
 			// most of the implementation is in Battle#getTarget
 			move.tracksTarget = move.target !== 'scripted';
+			move.flags = Object.assign({}, move.flags, {bypasssub: 1});
 		},
 		flags: {},
 		name: "Stalwart",
