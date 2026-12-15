@@ -1537,7 +1537,9 @@ export class Pokemon {
 			accuracy: 0,
 			evasion: 0,
 		};
+		this.timesAttacked = 0;
 
+		this.moveSlots = this.baseMoveSlots.slice();
 		this.moveSlots = this.baseMoveSlots.slice();
 
 		this.transformed = false;
