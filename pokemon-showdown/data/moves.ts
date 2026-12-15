@@ -17,7 +17,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		type: "Electric",
 		contestType: "Cool",
 	},
-	absorb: {
+	absorb: {-
 		num: 71,
 		accuracy: 100,
 		basePower: 20,
@@ -14576,8 +14576,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		target: "normal",
 		type: "Normal",
 		contestType: "Tough",
-		
-ragefist: {
+
+	ragefist: {
     num: 889,
     accuracy: 100,
     basePower: 50,
