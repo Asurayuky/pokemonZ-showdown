@@ -7,6 +7,16 @@ If you want to add custom formats, create a file in this folder named: "custom-f
 export const Formats: import('../sim/dex-formats').FormatList = [
 	// Pokemon Losca Pullos
 	///////////////////////////////////////////////////////////////////
+	{
+  name: "[Gen 9] Custom single",
+  mod: "gen9",
+  gameType: "single",
+  searchShow: false,
+		debug: true,
+		battle: { trunc: Math.trunc },
+		// no restrictions, for serious (other than team preview)
+		ruleset: ['Team Preview', 'Cancel Mod', 'Max Team Size = 24', 'Max Move Count = 24', 'Max Level = 9999', 'Default Level = 100',],
+},
 
 	{
   name: "[Gen 9] Custom Multi",
