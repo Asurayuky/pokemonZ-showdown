@@ -1628,7 +1628,6 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 		},
 	},
 
-},
 	minsourcegen: {
 		effectType: 'ValidatorRule',
 		name: "Min Source Gen",
