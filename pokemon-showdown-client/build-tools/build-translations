@@ -13,7 +13,7 @@ const UI_TRANSLATIONS_PATH = path.resolve(ROOT_PATH, 'translations');
 const OUTPUT_PATH = path.resolve(ROOT_PATH, 'play.pokemonshowdown.com/data/text');
 
 /** Mods the client ships data for (see build-indexes) */
-const CLIENT_MODS = ['gen3rs', 'gen3frlg', 'gen5bw1', 'gen7letsgo', 'gen8bdsp', 'gen9ssb', 'champions', 'pokemonz'];
+const CLIENT_MODS = ['gen3rs', 'gen3frlg', 'gen5bw1', 'gen7letsgo', 'gen8bdsp', 'gen9ssb', 'champions'];
 
 function es3stringify(obj) {
 	const buf = JSON.stringify(obj);
@@ -36,21 +36,11 @@ function getLanguages() {
 }
 
 function addModText(Dex, text, onlyMods = null) {
-	const rawPokemonZ = {};
-	for (const table of ['Moves', 'Abilities', 'Items']) {
-		const modFile = table.toLowerCase();
-		try {
-			const loaded = require(path.resolve(ROOT_PATH, `caches/pokemon-showdown/dist/data/mods/pokemonz/${modFile}.js`));
-			rawPokemonZ[table] = loaded[table] || {};
-		} catch {
-			rawPokemonZ[table] = {};
-		}
-	}
 	for (const mod of onlyMods || CLIENT_MODS) {
 		const modData = Dex.mod(mod).data;
 		for (const table of ['Moves', 'Abilities', 'Items']) {
 			for (const id in modData[table]) {
-				const rawEntry = mod === 'pokemonz' ? rawPokemonZ[table][id] : null;
+				const rawEntry = null;
 				const { desc, shortDesc } = (rawEntry && (rawEntry.desc || rawEntry.shortDesc)) ? rawEntry : modData[table][id];
 				if (!desc && !shortDesc) continue;
 				const existing = text[table][id] || {};
@@ -78,7 +68,7 @@ function buildTextFiles(Dex, selectedLanguages = null, options = {}) {
 		if (lang === 'en') {
 			battleTranslations = addModText(Dex, JSON.parse(JSON.stringify(battleTranslations)));
 		} else {
-			battleTranslations = addModText(Dex, JSON.parse(JSON.stringify(battleTranslations)), ['pokemonz']);
+			// sin mods extra en otros idiomas
 		}
 		const uiText = compileBattleUIText(loadTranslations(lang), uiCalls);
 		let output = 'exports.BattleText = exports.BattleText || {};\n' +

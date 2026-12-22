@@ -32,12 +32,6 @@ const CompoundWordNames = require('../caches/pokemon-showdown/dist/data/aliases'
 const toID = Dex.toID;
 process.stdout.write("Loading gen 6 data... ");
 Dex.includeData();
-const PzDex = Dex.mod('pokemonz');
-PzDex.includeData();
-// Merge Pokemon Z mod entries into base Dex.data so client search-index and data tables include them
-for (const table of ['Pokedex', 'Moves', 'Items', 'Abilities', 'FormatsData', 'Learnsets']) {
-	Object.assign(Dex.data[table], PzDex.data[table]);
-}
 console.log("DONE");
 
 function es3stringify(obj) {
@@ -1376,47 +1370,6 @@ process.stdout.write("Building `data/teambuilder-tables.js`... ");
 
 	buf += `exports.BattleTeambuilderTable = JSON.parse('${JSON.stringify(BattleTeambuilderTable).replace(/['\\]/g, "\\$&")}');\n\n`;
 
-	// Inject Pokemon Z entries into root BattleTeambuilderTable & BattleTeambuilderTable['pokemonz']
-	{
-		const pzTable = BattleTeambuilderTable['pokemonz'] ||= {};
-		const pzRawPokedex = requireNoCache('../caches/pokemon-showdown/dist/data/mods/pokemonz/pokedex.js').Pokedex;
-		const pzRawItems = requireNoCache('../caches/pokemon-showdown/dist/data/mods/pokemonz/items.js').Items;
-		const pzRawLearnsets = requireNoCache('../caches/pokemon-showdown/dist/data/mods/pokemonz/learnsets.js').Learnsets;
-		const pzRawMoves = requireNoCache('../caches/pokemon-showdown/dist/data/mods/pokemonz/moves.js').Moves;
-		const pzRawAbilities = requireNoCache('../caches/pokemon-showdown/dist/data/mods/pokemonz/abilities.js').Abilities;
-
-		// Add new/custom Pokemon Z species & Megas to root tiers (under OU) so they show up in Teambuilder
-		const ouIdx = BattleTeambuilderTable.tiers.indexOf('alomomola');
-		const extraTiers = [];
-		for (const id of Object.keys(pzRawPokedex)) {
-			if (!pzRawPokedex[id].inherit && !BattleTeambuilderTable.tiers.includes(id)) {
-				extraTiers.push(id);
-			}
-		}
-		if (ouIdx >= 0 && extraTiers.length) {
-			BattleTeambuilderTable.tiers.splice(ouIdx, 0, ...extraTiers);
-		}
-		for (const id of Object.keys(pzRawItems)) {
-			BattleTeambuilderTable.items[id] = 1;
-		}
-		for (const id of Object.keys(pzRawLearnsets)) {
-			const ls = pzRawLearnsets[id]?.learnset;
-			if (!ls) continue;
-			BattleTeambuilderTable.learnsets[id] ||= {};
-			for (const mv in ls) {
-				BattleTeambuilderTable.learnsets[id][mv] = '9a';
-			}
-		}
-		pzTable.tiers = BattleTeambuilderTable.tiers;
-		pzTable.items = BattleTeambuilderTable.items;
-		pzTable.learnsets = BattleTeambuilderTable.learnsets;
-		pzTable.overrideTier ||= {};
-		for (const id of extraTiers) pzTable.overrideTier[id] = 'OU';
-		for (const id of Object.keys(pzRawMoves)) BattleTeambuilderTable.overrideMoveData ||= {};
-		for (const id of Object.keys(pzRawAbilities)) BattleTeambuilderTable.overrideAbilityData ||= {};
-
-		buf = `// DO NOT EDIT - automatically built with build-tools/build-indexes\n\nexports.BattleTeambuilderTable = JSON.parse('${JSON.stringify(BattleTeambuilderTable).replace(/['\\]/g, "\\$&")}');\n\n`;
-	}
 
 	fs.writeFileSync('play.pokemonshowdown.com/data/teambuilder-tables.js', buf);
 }
@@ -1523,9 +1476,7 @@ process.stdout.write("Building `data/moves,items,abilities,typechart,learnsets.j
 
 {
 	const allFormats = requireNoCache('../caches/pokemon-showdown/dist/config/formats.js').Formats;
-	const Formats = allFormats.filter(f => (
-		f.section === 'Pokemon Z' || f.mod === 'pokemonz' || (f.name && f.name.includes('Pokemon Z'))
-	));
+	const Formats = allFormats;
 	const buf = 'exports.Formats = ' + es3stringify(Formats) + ';';
 	fs.writeFileSync('play.pokemonshowdown.com/data/formats.js', buf);
 }
